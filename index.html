@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barcode Tools</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/quagga/dist/quagga.min.js"></script>
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Barcode Tools</h1>
+    </header>
+
+    <section class="card">
+      <div class="form-grid">
+        
+        <label class="field">
+          <span>Data</span>
+          <input id="data" inputmode="text" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Format</span>
+          <select id="format">
+            <option value="EAN13" selected>EAN-13</option>
+            <option value="UPC">UPC-A</option>
+            <option value="CODE128">Code 128</option>
+            <option value="CODE39">Code 39</option>
+            <option value="ITF">ITF</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Bar Width (px)</span>
+          <input id="width" type="number" min="1" value="8" />
+        </label>
+
+        <label class="field">
+          <span>Bar Height (px)</span>
+          <input id="height" type="number" min="10" value="320" />
+        </label>
+
+        <label class="field">
+          <span>Margin / Quiet Zone (px)</span>
+          <input id="margin" type="number" min="0" value="64" />
+        </label>
+
+        <label class="field">
+          <span>Font Size (px)</span>
+          <input id="fontSize" type="number" min="6" value="64" />
+        </label>
+
+        <div class="field">
+          <span>Line Color</span>
+          <label class="color-wrap">
+            <input id="lineColor" type="color" value="#000000" class="sr-only" />
+            <span class="color-preview" id="linePreview"></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Background Color</span>
+          <label class="color-wrap">
+            <input id="background" type="color" value="#ffffff" class="sr-only" />
+            <span class="color-preview" id="bgPreview"></span>
+          </label>
+        </div>
+        
+        <div class="field">
+          <span>Show Text</span>
+          <label class="toggle">
+            <input id="displayValue" type="checkbox" checked class="sr-only" />
+            <div class="switch"></div>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="generate-area">
+        <button id="generateBtn" class="btn primary">Generate Barcode</button>
+      </div>
+    </section>
+
+    <section class="card barcode-card">
+      <div class="preview-header">
+        <h2>Preview</h2>
+        <div class="preview-actions">
+          <button id="downloadBtn" class="btn">Download</button>
+          <button id="scanBtn" class="btn">Scan</button>
+        </div>
+      </div>
+
+      <div class="barcode-container">
+        <svg id="barcode"></svg>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="scanModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" data-close>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3>Scan Barcode</h3>
+
+      <label class="field">
+        <span>Format</span>
+        <select id="scanFormat">
+          <option value="EAN13">EAN-13</option>
+          <option value="UPC">UPC-A</option>
+          <option value="CODE128">Code 128</option>
+          <option value="CODE39">Code 39</option>
+          <option value="ITF">ITF</option>
+        </select>
+      </label>
+
+      <div class="modal-actions equal">
+        <button id="scanCamera" class="btn">Camera</button>
+        <button id="scanUpload" class="btn">Upload Image</button>
+      </div>
+
+      <div id="cameraArea" class="camera-area hidden"></div>
+      <button id="captureBtn" class="btn primary hidden">Capture</button>
+      <input type="file" id="imageInput" accept="image/*" class="sr-only" />
+
+      <div class="scan-result" id="scanResult">Result: —</div>
+    </div>
+  </dialog>
+
+  <dialog id="downloadModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" data-close>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3>Download Format</h3>
+
+      <label class="fancy-check">
+        <input type="checkbox" value="svg" checked class="sr-only" />
+        <div class="check-box"></div>
+        <span>SVG</span>
+      </label>
+      <label class="fancy-check">
+        <input type="checkbox" value="png" checked class="sr-only" />
+        <div class="check-box"></div>
+        <span>PNG</span>
+      </label>
+
+      <div class="modal-actions">
+        <button id="confirmDownload" class="btn primary">Download</button>
+        <button class="btn" data-close>Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="notificationTemplate">
+    <div class="notification" role="status" aria-live="polite">
+      <span class="notification__msg"></span>
+    </div>
+  </template>
+</body>
+</html>
